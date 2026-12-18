@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayMarket — Магазин игр</title>
+    <style>
+      /* ===== БАЗА ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #0d0b12;
+        color: #e6e1f0;
+        line-height: 1.6;
+      }
+
+      /* ===== ШАПКА ===== */
+      header {
+        background: #14111c;
+        border-bottom: 1px solid #2a2338;
+        padding: 1rem 1.5rem;
+      }
+
+      .header-inner {
+        max-width: 1150px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #e6e1f0;
+      }
+
+      .logo span {
+        color: #8b5cf6;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.6rem;
+      }
+
+      nav a {
+        color: #9a92ad;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+
+      /* ===== ГЕРОЙ ===== */
+      .hero {
+        text-align: center;
+        padding: 5rem 1.5rem 4rem;
+        border-bottom: 1px solid #2a2338;
+        background: #14111c;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+        color: #e6e1f0;
+      }
+
+      .hero h1 em {
+        font-style: normal;
+        color: #d946ef;
+      }
+
+      .hero p {
+        color: #9a92ad;
+        max-width: 540px;
+        margin: 0 auto 2rem;
+        font-size: 1rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 2.2rem;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        text-decoration: none;
+        color: #ffffff;
+        background: #8b5cf6;
+      }
+
+      /* КНОПКА СВЕТИТСЯ ПРИ НАВЕДЕНИИ */
+      .btn:hover {
+        background: #d946ef;
+        box-shadow: 0 0 20px #d946ef;
+      }
+
+      /* ===== СЕКЦИЯ ===== */
+      .container {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 2.5rem;
+        color: #e6e1f0;
+      }
+
+      /* ===== КАРТОЧКИ ИГР ===== */
+      .games {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .game {
+        background: #1a1626;
+        border: 1px solid #2a2338;
+        border-radius: 12px;
+        padding: 1.6rem 1.4rem;
+      }
+
+      /* разные цвета тегов по жанрам */
+      .tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border-radius: 4px;
+        padding: 0.2rem 0.6rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+
+      .tag-action {
+        color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.15);
+        border: 1px solid rgba(139, 92, 246, 0.4);
+      }
+      .tag-shooter {
+        color: #d946ef;
+        background: rgba(217, 70, 239, 0.15);
+        border: 1px solid rgba(217, 70, 239, 0.4);
+      }
+      .tag-fantasy {
+        color: #22d3ee;
+        background: rgba(34, 211, 238, 0.15);
+        border: 1px solid rgba(34, 211, 238, 0.4);
+      }
+      .tag-racing {
+        color: #fbbf24;
+        background: rgba(251, 191, 36, 0.15);
+        border: 1px solid rgba(251, 191, 36, 0.4);
+      }
+      .tag-horror {
+        color: #a1a1aa;
+        background: rgba(161, 161, 170, 0.15);
+        border: 1px solid rgba(161, 161, 170, 0.4);
+      }
+      .tag-puzzle {
+        color: #34d399;
+        background: rgba(52, 211, 153, 0.15);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+      }
+
+      .game h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+        color: #e6e1f0;
+      }
+
+      .game .desc {
+        font-size: 0.88rem;
+        color: #9a92ad;
+        margin-bottom: 1.4rem;
+      }
+
+      .game .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #2a2338;
+        padding-top: 1rem;
+      }
+
+      .game .price {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #34d399;
+      }
+
+      .game .buy {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.45rem 1rem;
+        border-radius: 6px;
+        border: 1px solid #8b5cf6;
+        color: #8b5cf6;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      /* КНОПКА "КУПИТЬ" СВЕТИТСЯ ПРИ НАВЕДЕНИИ */
+      .game .buy:hover {
+        background: #8b5cf6;
+        color: #ffffff;
+        box-shadow: 0 0 18px #8b5cf6;
+      }
+
+      /* ===== О МАГАЗИНЕ ===== */
+      .about-text {
+        text-align: center;
+        color: #9a92ad;
+        max-width: 640px;
+        margin: 0 auto;
+        font-size: 0.95rem;
+      }
+
+      /* ===== ФУТЕР ===== */
+      footer {
+        background: #14111c;
+        border-top: 1px solid #2a2338;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        color: #9a92ad;
+        font-size: 0.88rem;
+      }
+
+      footer a {
+        color: #22d3ee;
+        text-decoration: none;
+      }
+
+      /* ===== АДАПТИВ ===== */
+      @media (max-width: 640px) {
+        .header-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          gap: 1rem;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero {
+          padding: 3rem 1rem 2.5rem;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .container {
+          padding: 2rem 1rem;
+        }
+
+        .game {
+          padding: 1.3rem 1.1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ШАПКА -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">PLAY<span>MARKET</span></div>
+        <nav>
+          <ul>
+            <li><a href="#games">Игры</a></li>
+            <li><a href="#about">О магазине</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ГЕРОЙ -->
+    <section class="hero">
+      <h1>Игры, которые <em>стоят</em> времени</h1>
+      <p>
+        Лицензионные ключи для популярных проектов. Доставка на почту за 5
+        минут.
+      </p>
+      <a href="#games" class="btn">Перейти в каталог</a>
+    </section>
+
+    <!-- ИГРЫ -->
+    <div class="container" id="games">
+      <h2 class="section-title">Каталог</h2>
+      <div class="games">
+        <div class="game">
+          <span class="tag tag-action">Экшен</span>
+          <h3>Cyber Odyssey</h3>
+          <p class="desc">Сюжетная RPG в открытом мире.</p>
+          <div class="price-row">
+            <span class="price">249 000 сум</span>
+            <button class="buy">Купить</button>
+          </div>
+        </div>
+
+        <div class="game">
+          <span class="tag tag-shooter">Шутер</span>
+          <h3>Neon Reaper</h3>
+          <p class="desc">Динамичный шутер от первого лица.</p>
+          <div class="price-row">
+            <span class="price">189 000 сум</span>
+            <button class="buy">Купить</button>
+          </div>
+        </div>
+
+        <div class="game">
+          <span class="tag tag-fantasy">Фэнтези</span>
+          <h3>Dark Soul</h3>
+          <p class="desc">Мрачная фэнтези-сага с боссами.</p>
+          <div class="price-row">
+            <span class="price">289 000 сум</span>
+            <button class="buy">Купить</button>
+          </div>
+        </div>
+
+        <div class="game">
+          <span class="tag tag-racing">Гонки</span>
+          <h3>Turbo Drift</h3>
+          <p class="desc">Уличные гонки и тюнинг авто.</p>
+          <div class="price-row">
+            <span class="price">129 000 сум</span>
+            <button class="buy">Купить</button>
+          </div>
+        </div>
+
+        <div class="game">
+          <span class="tag tag-horror">Хоррор</span>
+          <h3>Zombie Zone</h3>
+          <p class="desc">Выживание в мире зомби-апокалипсиса.</p>
+          <div class="price-row">
+            <span class="price">219 000 сум</span>
+            <button class="buy">Купить</button>
+          </div>
+        </div>
+
+        <div class="game">
+          <span class="tag tag-puzzle">Логика</span>
+          <h3>Puzzle Mind</h3>
+          <p class="desc">Спокойные головоломки на десятки часов.</p>
+          <div class="price-row">
+            <span class="price">79 000 сум</span>
+            <button class="buy">Купить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- О МАГАЗИНЕ -->
+    <div class="container" id="about">
+      <h2 class="section-title">О магазине</h2>
+      <p class="about-text">
+        PlayMarket — небольшой магазин цифровых игр в Узбекистане. Мы предлагаем
+        ключи для популярных проектов с доставкой на почту в течение 5 минут
+        после оплаты. Цены указаны в сумах, оплата принимается локальными
+        способами.
+      </p>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer id="contact">
+      <p>© 2026 PlayMarket. Все права защищены.</p>
+    </footer>
+  </body>
+</html>
